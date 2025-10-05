@@ -2,12 +2,11 @@ import { useState } from 'react';
 import { useNavigate, useLocation } from 'react-router-dom';
 import { useAuth } from '../../context/AuthContext';
 import axios from 'axios';
-import './Login.css'; // Importa el archivo CSS
+import './Login.css';
 import { FaUser, FaLock, FaSignInAlt } from 'react-icons/fa';
-import { CgEnter } from 'react-icons/cg';
 
 function Login() {
-  const [username, setUsername] = useState('');
+  const [usuario, setUsuario] = useState('');
   const [password, setPassword] = useState('');
   const [error, setError] = useState('');
   const [isLoading, setIsLoading] = useState(false);
@@ -19,27 +18,33 @@ function Login() {
     e.preventDefault();
     setIsLoading(true);
     setError('');
-    
-    try {
-      const formData = new URLSearchParams();
-      formData.append('username', username);
-      formData.append('password', password);
 
-      const response = await axios.post(`http://localhost:5248/auth/login`, formData, {
-        headers: {
-          'Content-Type': 'application/x-www-form-urlencoded'
-        }
+    try {
+      // ✅ URL actualizada
+      const response = await axios.post('http://localhost:5248/api/auth/login', {
+        usuario,
+        password,
       });
-      
+
+      // ✅ Guardar token y datos del usuario
       login({
-        token: response.data.access_token,
-        user: { username }
+        token: response.data.token,
+        user: {
+          nombre: response.data.nombreCompleto,
+          email: response.data.email,
+          usuario: response.data.usuario,
+        },
       });
-      
+
       const from = location.state?.from?.pathname || '/dashboard';
       navigate(from, { replace: true });
     } catch (err) {
-      setError(err.response?.data?.message || 'Error al iniciar sesión');
+      console.error('Error de login:', err);
+      const message =
+        err.response?.data?.message ||
+        err.response?.data?.error ||
+        'No se pudo iniciar sesión. Verifica tus credenciales.';
+      setError(message);
     } finally {
       setIsLoading(false);
     }
@@ -52,34 +57,28 @@ function Login() {
           <h2>Bienvenido</h2>
           <p>Ingresa tus credenciales para continuar</p>
         </div>
-        
+
         <div className="login-body">
-          {error && (
-            <div className="alert alert-danger error-message">
-              {error}
-            </div>
-          )}
-          
+          {error && <div className="alert alert-danger error-message">{error}</div>}
+
           <form className="login-form" onSubmit={handleSubmit}>
             <div className="form-group">
               <label className="form-label">
-                <FaUser className="me-2" />
-                Usuario
+                <FaUser className="me-2" /> Usuario
               </label>
               <input
                 type="text"
                 className="form-control"
-                value={username}
-                onChange={(e) => setUsername(e.target.value)}
+                value={usuario}
+                onChange={(e) => setUsuario(e.target.value)}
                 required
                 placeholder="Ingresa tu usuario"
               />
             </div>
-            
+
             <div className="form-group">
               <label className="form-label">
-                <FaLock className="me-2" />
-                Contraseña
+                <FaLock className="me-2" /> Contraseña
               </label>
               <input
                 type="password"
@@ -90,29 +89,36 @@ function Login() {
                 placeholder="Ingresa tu contraseña"
               />
             </div>
-            
-            <button 
-              type="submit" 
-              className="btn btn-primary login-btn w-100"
-              disabled={isLoading}
-            >
+
+            <button type="submit" className="btn btn-primary login-btn w-100" disabled={isLoading}>
               {isLoading ? (
                 <span>Cargando...</span>
               ) : (
                 <>
-                  <FaSignInAlt className="me-2" />
-                  Ingresar
+                  <FaSignInAlt className="me-2" /> Ingresar
                 </>
               )}
             </button>
           </form>
         </div>
-        
-        <div className="login-footer">
-          <p>¿Problemas para ingresar? <a href="#">Contacta al administrador</a></p>
-        </div>
-        
 
+        <div className="login-footer">
+          <p>
+            ¿No tienes cuenta?{' '}
+            <button
+              className="btn btn-link p-0"
+              style={{
+                color: '#0d6efd',
+                textDecoration: 'underline',
+                background: 'none',
+                border: 'none',
+              }}
+              onClick={() => navigate('/register')}
+            >
+              Crear cuenta
+            </button>
+          </p>
+        </div>
       </div>
     </div>
   );

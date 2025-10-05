@@ -1,10 +1,8 @@
 import { Routes, Route } from 'react-router-dom';
 import AppNavbar from './Navbar';
 import Home from '../pages/Home';
-import Products from '../pages/Products';
-import Branches from '../pages/Branches';
-import Clients from '../pages/Clients';
-import SalesPersons from '../pages/SalesPersons';
+import AnalisisUploader from "../pages/AnalisisUploader"; // 🔹 Importar el componente (te faltaba esta línea)
+
 
 function DashboardApp() {
   return (
@@ -12,11 +10,9 @@ function DashboardApp() {
       <AppNavbar /> {/* Navbar solo dentro del dashboard */}
       <div className="container mt-4">
         <Routes>
-          <Route path="/" element={<Home />} />
-          <Route path="products" element={<Products />} />
-          <Route path="branches" element={<Branches />} />
-          <Route path="clients" element={<Clients />} />
-          <Route path="Salespersons" element={<SalesPersons />} />
+<Route index element={<Home />} />  {/* Ruta principal del dashboard */}
+<Route path="analisis_lexico" element={<AnalisisUploader />} /> {/* Ruta interna */}
+
         </Routes>
       </div>
     </>

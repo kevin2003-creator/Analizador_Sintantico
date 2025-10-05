@@ -16,20 +16,8 @@ function AppNavbar() {
             <Nav.Link as={NavLink} to="/dashboard" end>
               Home
             </Nav.Link>
-            <Nav.Link as={NavLink} to="/dashboard/products">
-              Products
-            </Nav.Link>
-            <Nav.Link as={NavLink} to="/dashboard/categories">
-              Categories
-            </Nav.Link>
-            <Nav.Link as={NavLink} to="/dashboard/branches">
-              Branches
-           </Nav.Link>
-            <Nav.Link as={NavLink} to="/dashboard/clients">
-              Clients
-            </Nav.Link>
-            <Nav.Link as={NavLink} to="/dashboard/Salespersons">
-              Salespersons
+            <Nav.Link as={NavLink} to="/dashboard/analisis_lexico" end>
+              Análisis Léxico
             </Nav.Link>
             <Nav.Item>
               <LogoutButton />

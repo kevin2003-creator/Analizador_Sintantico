@@ -3,6 +3,7 @@ import Login from './components/LOG/Login';
 import DashboardApp from './components/DashboardApp';
 import ProtectedRoute from './utils/ProtectedRoute';
 import { AuthProvider } from './context/AuthContext';
+import Register from './components/LOG/Register';
 
 function App() {
   return (
@@ -14,6 +15,8 @@ function App() {
 
           {/* Login público */}
           <Route path="/login" element={<Login />} />
+          {/* Login público */}
+          <Route path="/Register" element={<Register />} />
 
           {/* Dashboard protegido */}
           <Route

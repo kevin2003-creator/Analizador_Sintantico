@@ -13,7 +13,7 @@ using System.Reflection;
 [assembly: System.Reflection.AssemblyCompanyAttribute("SportGoApi")]
 [assembly: System.Reflection.AssemblyConfigurationAttribute("Debug")]
 [assembly: System.Reflection.AssemblyFileVersionAttribute("1.0.0.0")]
-[assembly: System.Reflection.AssemblyInformationalVersionAttribute("1.0.0+34167a061131dd5f5da41916d2f012d393cfc390")]
+[assembly: System.Reflection.AssemblyInformationalVersionAttribute("1.0.0+86ba79f1e547ea230b4daad5f926f3439af353cc")]
 [assembly: System.Reflection.AssemblyProductAttribute("SportGoApi")]
 [assembly: System.Reflection.AssemblyTitleAttribute("SportGoApi")]
 [assembly: System.Reflection.AssemblyVersionAttribute("1.0.0.0")]
